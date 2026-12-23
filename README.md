@@ -1,4 +1,4 @@
-﻿# Validate GitHub PRs with KaneAI on TestMu AI (Formerly LambdaTest)
+﻿# Test GitHub Pull Requests with Kane CLI on TestMu AI (Formerly LambdaTest)
 
 
 
@@ -20,99 +20,57 @@
 
 
 
-With TestMu AI (Formerly LambdaTest), you can validate GitHub pull requests using KaneAI's AI-native quality validation across real browsers and operating systems.
+With TestMu AI (Formerly LambdaTest), you can test GitHub pull requests by commenting `@kane-cli`. This sample is a demo booking app you can fork to try it.
 
 
 
 - [Sign up on TestMu AI](https://www.testmuai.com/register/) (Formerly LambdaTest).
 
-- Follow the [TestMu AI Documentation](https://www.testmuai.com/support/docs/) for the full setup walkthrough.
+- Follow the [TestMu AI Cloud GitHub App guide](https://www.testmuai.com/support/docs/github-app-integration/) for the full setup walkthrough.
 
 
 
 ### Prerequisites
 
-
-
-1. **Node.js** (v16 or higher) and **npm** or **yarn**.
-
+1. **Node.js** (v20.19 or higher) and **npm**.
 2. **Git** installed.
-
-3. A TestMu AI account — sign up here.
-
-4. The TestMu AI (Formerly LambdaTest) Cloud GitHub App installed on your forked repository.
-
-5. GitHub Actions enabled on your fork.
-
-6. GitHub Pages configured (Settings → Pages → branch: **gh-pages**, root directory).
-
-
+3. A [TestMu AI account](https://www.testmuai.com/register/) with credits.
+4. GitHub Actions enabled on your fork.
 
 ### Setup
 
-
-
-Fork and clone the repository:
-
-
+Fork the repository, then clone your fork and start the app:
 
 ```bash
-
-git clone https://github.com/LambdaTest/ai-native-quality-validation-sample
-
-cd ai-native-quality-validation-sample
-
+git clone https://github.com/<your-username>/ai-native-quality-validation-sample
+cd ai-native-quality-validation-sample/frontend
+npm install --legacy-peer-deps
+VITE_MOCK_API=true npm run dev
 ```
 
+Connect your fork to TestMu AI:
 
+1. Install the [TestMu AI Cloud GitHub App](https://github.com/apps/testmu-ai-cloud) on your fork, and follow the [setup guide](https://www.testmuai.com/support/docs/github-app-integration/) to link a Test Manager project to it.
+2. [Design tests](https://www.testmuai.com/support/docs/kane-cli-assurance-design/) for the app and commit them to `.testmuai/tests/`.
+3. On the Integrations page, click **Open setup PR** for your fork. The pull request adds the workflow and `.github/kane-cli.yml`. Before you merge it, check that the app settings match this sample:
 
-Install dependencies:
-
-
-
-```bash
-
-npm install
-
+```yaml
+app:
+  start: cd frontend && npm install --legacy-peer-deps && VITE_MOCK_API=true npm run build && npm run preview -- --host 127.0.0.1 --port 3000
+  url: http://127.0.0.1:3000
+  timeout_seconds: 300
 ```
-
-
-
-Configure the `.lambdatest/config.yaml` file with your TestMu AI project ID, folder ID, and other configuration values. See the configuration guide for details.
-
-
-
 
 ### Run tests
 
-
-
 1. Create a feature branch in your fork, make changes, and open a pull request targeting your fork's `main` branch.
+2. Comment on the pull request:
 
-2. Comment `@TestMuAI Validate this PR` on your pull request.
-
-3. KaneAI will automatically trigger AI-native validation and post results on the PR.
-
-
-   
-#### Specifying a URL or tunnel in the trigger
- 
-By default, KaneAI validates against the pull request's preview deployment URL. You can now point validation at a specific URL, or reach a locally or privately hosted app through TestMu AI Tunnel, by passing options directly in the trigger comment:
- 
 ```text
-# Validate against a specific URL
-@KaneAI Validate this PR --url <test_url>
- 
-# Validate a locally or privately hosted app through TestMu AI Tunnel
-@KaneAI Validate this PR --tunnel my-tunnel-name
- 
-# Combine both — run against a local URL exposed via a tunnel
-@KaneAI Validate this PR --url http://localhost:5173 --tunnel <your-tunnel-name>
+@kane-cli does this break booking?
 ```
- 
-Refer to the [GitHub App Integration guide](https://www.testmuai.com/support/docs/github-app-integration/) for the complete list of supported trigger options.
 
-
+Kane CLI builds the pull request's code, runs the tests the change affects, and posts the result on the pull request. You can then ask `@kane-cli rerun the failed ones`, or `@kane-cli help` to list everything you can ask.
 
 ## Contributions
 

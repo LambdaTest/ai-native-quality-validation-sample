@@ -5,7 +5,7 @@
 - [Prerequisites](#prerequisites)
 - [Quick Start](#quick-start)
 - [Detailed Installation](#detailed-installation)
-- [LambdaTest GitHub App Integration](#lambdatest-github-app-integration)
+- [TestMu AI Cloud GitHub App](#testmu-ai-cloud-github-app)
 - [Configuration](#configuration)
 - [Running the Application](#running-the-application)
 - [Deployment](#deployment)
@@ -199,118 +199,35 @@ VITE v5.x.x ready in xxx ms
 
 ---
 
-## LambdaTest GitHub App Integration
+## TestMu AI Cloud GitHub App
 
-LambdaTest AI Cloud GitHub App enables automated test case generation for your pull requests. Follow these steps to integrate it with your repository.
+Test your pull requests by commenting `@kane-cli`. Do this in your own fork.
 
-### Step 1: Install LambdaTest AI Cloud GitHub App
+### Connect Your Fork
 
-1. Navigate to [https://github.com/apps/lambdatest-ai-cloud](https://github.com/apps/lambdatest-ai-cloud)
-2. Click **"Install"** or **"Configure"** if already installed
-3. Select the repositories where you want to install the application
-   - You can choose **"All repositories"** or **"Only select repositories"**
-   - **Note**: You need **GitHub Admin access** to install the app
-4. Click **"Install"** to complete the GitHub side of the integration
-
-### Step 2: Complete LambdaTest Dashboard Setup
-
-After installing the GitHub App:
-
-1. You'll be automatically redirected to the **LambdaTest Dashboard**
-2. Make sure you are **logged into your LambdaTest account**
-3. If not logged in, sign in with your credentials
-4. Complete the authorization process to link your GitHub account with LambdaTest
-
-### Step 3: Configure config.yaml
-
-Create a configuration file at `.lambdatest/config.yaml` in your repository root:
+1. Install the [TestMu AI Cloud GitHub App](https://github.com/apps/testmu-ai-cloud) on your fork, and follow the [setup guide](https://www.testmuai.com/support/docs/github-app-integration/) to link a Test Manager project to it.
+2. [Design tests](https://www.testmuai.com/support/docs/kane-cli-assurance-design/) for the app and commit them to `.testmuai/tests/`.
+3. On the Integrations page, click **Open setup PR** for your fork. The pull request adds the workflow and `.github/kane-cli.yml`. Before you merge it, check that the app settings match this sample:
 
 ```yaml
-# LambdaTest Configuration
-
-# Project and folder configuration
-project_id: "your_project_id"
-folder_id: "your_folder_id"
-
-# Test Run configuration
-assignee: 123456
-environment_id: 78901
-
-# Test URL for automation
-test_url: "https://demo.lambdatestinternal.com/"
-
-# Enable test duplication for reliability (optional)
-use_duplication: true
-template_test_run_id: "your_template_run_id"
+app:
+  start: cd frontend && npm install --legacy-peer-deps && VITE_MOCK_API=true npm run build && npm run preview -- --host 127.0.0.1 --port 3000
+  url: http://127.0.0.1:3000
+  timeout_seconds: 300
 ```
 
-#### Configuration Parameters Explained
+### Run Tests on a Pull Request
 
-| Parameter | Description | Required | Example |
-|-----------|-------------|----------|---------|
-| `project_id` | Your LambdaTest project identifier | Yes | `"01K88GEM5X8BDHWWVY819YRJTA"` |
-| `folder_id` | Folder ID where tests will be organized | Yes | `"01K88GFKKP1TDP3AYBP725BW7C"` |
-| `assignee` | User ID to assign test runs | Yes | `1732948` |
-| `environment_id` | Test environment configuration ID | Yes | `156450` |
-| `test_url` | URL of your deployed application | Yes | `"https://demo.lambdatestinternal.com/"` |
-| `use_duplication` | Enable test duplication for reliability | No | `true` or `false` |
-| `template_test_run_id` | Template for duplicating test runs | No | `"01K8953PEH0M4R7KQKXSSM66PM"` |
+1. Create a feature branch in your fork, make changes, and open a pull request targeting your fork's `main` branch.
+2. Comment on the pull request:
 
-#### How to Find Your Configuration Values
-
-1. **project_id & folder_id**:
-   - Log into [LambdaTest Dashboard](https://accounts.lambdatest.com/)
-   - Navigate to your project
-   - Copy the IDs from the URL or project settings
-
-2. **assignee**:
-   - Go to your LambdaTest profile settings
-   - Your user ID will be displayed
-
-3. **environment_id**:
-   - Navigate to Settings > Environments
-   - Select or create an environment
-   - Copy the environment ID
-
-4. **test_url**:
-   - Use your deployed application URL
-   - For local testing: `http://localhost:5174`
-   - For production: `https://demo.lambdatestinternal.com/`
-
-### Step 4: Using the GitHub App
-
-Once configured, you can generate test cases automatically:
-
-1. **Create a Pull Request** on GitHub with your changes
-2. **Add a comment** to the PR with:
-   ```
-   @LambdaTest Generate test cases
-   ```
-3. **Watch the magic happen!** The LambdaTest bot will:
-   - Analyze your code changes
-   - Generate relevant test cases
-   - Create automated tests
-   - Run tests and report results
-
-#### Example PR Comment Commands
-
-```bash
-# Generate test cases for the entire PR
-@LambdaTest Generate test cases
-
-# Generate specific test types
-@LambdaTest Generate UI test cases
-@LambdaTest Generate API test cases
-
-# Run existing tests
-@LambdaTest Run tests
+```text
+@kane-cli does this break booking?
 ```
 
-### Step 5: Verify Integration
+Kane CLI builds the pull request's code, runs the tests the change affects, and posts the result on the pull request. You can then ask `@kane-cli rerun the failed ones`, or `@kane-cli help` to list everything you can ask.
 
-1. Check that the `.lambdatest/config.yaml` file is committed to your repository
-2. Ensure the LambdaTest bot appears in your repository's integrations
-3. Create a test PR and trigger test generation to verify everything works
+See the [setup guide](https://www.testmuai.com/support/docs/github-app-integration/) for all settings.
 
 ---
 
@@ -544,14 +461,13 @@ Access to fetch at 'http://localhost:5000/api/listings' from origin 'http://loca
 npm install --legacy-peer-deps
 ```
 
-#### Issue: LambdaTest GitHub App Not Triggering
+#### Issue: `@kane-cli` Does Not Reply
 
 **Solution:**
-1. Verify `.lambdatest/config.yaml` exists and is committed
-2. Check that you have admin access to the repository
-3. Ensure LambdaTest app is installed for your repository
-4. Try re-commenting with `@LambdaTest Generate test cases`
-5. Check LambdaTest dashboard for any error messages
+1. Check that the setup pull request is merged into your default branch
+2. Check that GitHub Actions is enabled on your fork
+3. Start the comment line with `@kane-cli`
+4. See the [setup guide](https://www.testmuai.com/support/docs/github-app-integration/)
 
 #### Issue: TypeScript Compilation Errors
 
@@ -573,8 +489,6 @@ Abhishek-Github-App-Demo/
 ├── .github/
 │   └── workflows/           # GitHub Actions CI/CD
 │       └── build-and-deploy.yml
-├── .lambdatest/
-│   └── config.yaml          # LambdaTest configuration
 ├── backend/
 │   ├── src/
 │   │   ├── controllers/     # Request handlers
@@ -615,7 +529,7 @@ Abhishek-Github-App-Demo/
 
 ### External Links
 - [LambdaTest Documentation](https://www.lambdatest.com/support/docs/)
-- [LambdaTest GitHub App](https://github.com/apps/lambdatest-ai-cloud)
+- [TestMu AI Cloud GitHub App](https://github.com/apps/testmu-ai-cloud)
 - [React Documentation](https://react.dev/)
 - [Vite Documentation](https://vitejs.dev/)
 - [Express.js Documentation](https://expressjs.com/)
@@ -643,7 +557,6 @@ We welcome contributions! Please follow these steps:
 3. Commit your changes (`git commit -m 'Add some amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
-6. Add `@LambdaTest Generate test cases` to trigger automated testing
 
 ---
 
