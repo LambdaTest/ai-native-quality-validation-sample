@@ -1,4 +1,4 @@
-﻿# Try the TestMu AI Cloud GitHub App
+﻿# Validate GitHub PRs with Kane CLI on TestMu AI (Formerly LambdaTest)
 
 
 
@@ -12,20 +12,105 @@
 
 
 
-A demo booking app for trying the [TestMu AI Cloud GitHub App](https://github.com/apps/testmu-ai-cloud) on a pull request.
+## Getting Started
 
-## Quick Start
 
-1. **Fork** this repository.
-2. **Install** the [TestMu AI Cloud GitHub App](https://github.com/apps/testmu-ai-cloud) on your fork.
-3. **Set up** your fork with the [setup guide](https://www.testmuai.com/support/docs/github-app-integration/). Use these [app settings](./INSTALLATION.md#connect-your-fork).
-4. **Open a pull request** in your fork and comment:
 
-```text
-@kane-cli does this break booking?
+[TestMu AI](https://www.testmuai.com/) (Formerly LambdaTest) is the world's first full-stack AI Agentic Quality Engineering platform that empowers teams to test intelligently, smarter, and ship faster. Built for scale, it offers a full-stack testing cloud with 10K+ real devices and 3,000+ browsers. With AI-native test management, MCP servers, and agent-based automation, TestMu AI supports Selenium, Appium, Playwright, and all major frameworks.
+
+
+
+With TestMu AI (Formerly LambdaTest), you can validate GitHub pull requests by commenting `@kane-cli` on them.
+
+
+
+- [Sign up on TestMu AI](https://www.testmuai.com/register/) (Formerly LambdaTest).
+
+- Follow the [TestMu AI Documentation](https://www.testmuai.com/support/docs/) for the full setup walkthrough.
+
+
+
+### Prerequisites
+
+
+
+1. **Node.js** (v16 or higher) and **npm** or **yarn**.
+
+2. **Git** installed.
+
+3. A TestMu AI account — sign up here.
+
+4. The [TestMu AI Cloud GitHub App](https://github.com/apps/testmu-ai-cloud) installed on your forked repository.
+
+5. GitHub Actions enabled on your fork.
+
+6. A Test Manager project with [designed tests](https://www.testmuai.com/support/docs/kane-cli-assurance-design/), committed to `.testmuai/tests/` in your fork.
+
+
+
+### Setup
+
+
+
+Fork and clone the repository:
+
+
+
+```bash
+
+git clone https://github.com/LambdaTest/ai-native-quality-validation-sample
+
+cd ai-native-quality-validation-sample
+
 ```
 
-The result is posted on your pull request. Comment `@kane-cli help` to see what else you can ask.
+
+
+Install dependencies:
+
+
+
+```bash
+
+npm install
+
+```
+
+
+
+Link your Test Manager project to your fork and merge the setup pull request that the app opens. See the [setup guide](https://www.testmuai.com/support/docs/github-app-integration/) for the steps, and [INSTALLATION.md](./INSTALLATION.md#connect-your-fork) for the app settings to use with this sample.
+
+
+
+
+### Run tests
+
+
+
+1. Create a feature branch in your fork, make changes, and open a pull request targeting your fork's `main` branch.
+
+2. Comment `@kane-cli does this break booking?` on your pull request.
+
+3. Kane CLI will run the tests your change affects and post results on the PR.
+
+
+   
+#### Other things you can ask
+ 
+```text
+# Run only the tests that failed last time
+@kane-cli rerun the failed ones
+ 
+# Find out why a test failed
+@kane-cli why did "<test name>" fail?
+ 
+# List everything you can ask
+@kane-cli help
+```
+ 
+Refer to the [GitHub App Integration guide](https://www.testmuai.com/support/docs/github-app-integration/) for the complete list of supported requests.
+
+
 
 ## Contributions
 
