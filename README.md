@@ -34,7 +34,7 @@ With TestMu AI (Formerly LambdaTest), you can validate GitHub pull requests by c
 
 
 
-1. **Node.js** (v16 or higher) and **npm** or **yarn**.
+1. **Node.js** (v20.19+ or v22.12+) and **npm** or **yarn**.
 
 2. **Git** installed.
 
