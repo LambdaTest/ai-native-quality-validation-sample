@@ -1,4 +1,4 @@
-﻿# Validate GitHub PRs with KaneAI on TestMu AI (Formerly LambdaTest)
+﻿# Validate GitHub PRs with Kane CLI on TestMu AI (Formerly LambdaTest)
 
 
 
@@ -20,7 +20,7 @@
 
 
 
-With TestMu AI (Formerly LambdaTest), you can validate GitHub pull requests using KaneAI's AI-native quality validation across real browsers and operating systems.
+With TestMu AI (Formerly LambdaTest), you can validate GitHub pull requests by commenting `@kane-cli` on them.
 
 
 
@@ -34,17 +34,17 @@ With TestMu AI (Formerly LambdaTest), you can validate GitHub pull requests usin
 
 
 
-1. **Node.js** (v16 or higher) and **npm** or **yarn**.
+1. **Node.js** (v20.19+ or v22.12+) and **npm** or **yarn**.
 
 2. **Git** installed.
 
 3. A TestMu AI account — sign up here.
 
-4. The TestMu AI (Formerly LambdaTest) Cloud GitHub App installed on your forked repository.
+4. The [TestMu AI Cloud GitHub App](https://github.com/apps/testmu-ai-cloud) installed on your forked repository.
 
 5. GitHub Actions enabled on your fork.
 
-6. GitHub Pages configured (Settings → Pages → branch: **gh-pages**, root directory).
+6. A Test Manager project with [designed tests](https://www.testmuai.com/support/docs/kane-cli-assurance-design/), committed to `.testmuai/tests/` in your fork.
 
 
 
@@ -72,13 +72,15 @@ Install dependencies:
 
 ```bash
 
-npm install
+cd frontend
+
+npm install --legacy-peer-deps
 
 ```
 
 
 
-Configure the `.lambdatest/config.yaml` file with your TestMu AI project ID, folder ID, and other configuration values. See the configuration guide for details.
+Link your Test Manager project to your fork and merge the setup pull request that the app opens. See the [setup guide](https://www.testmuai.com/support/docs/github-app-integration/) for the steps, and [INSTALLATION.md](./INSTALLATION.md#connect-your-fork) for the app settings to use with this sample.
 
 
 
@@ -89,28 +91,26 @@ Configure the `.lambdatest/config.yaml` file with your TestMu AI project ID, fol
 
 1. Create a feature branch in your fork, make changes, and open a pull request targeting your fork's `main` branch.
 
-2. Comment `@TestMuAI Validate this PR` on your pull request.
+2. Comment `@kane-cli does this break booking?` on your pull request.
 
-3. KaneAI will automatically trigger AI-native validation and post results on the PR.
+3. Kane CLI will run the tests your change affects and post results on the PR.
 
 
    
-#### Specifying a URL or tunnel in the trigger
- 
-By default, KaneAI validates against the pull request's preview deployment URL. You can now point validation at a specific URL, or reach a locally or privately hosted app through TestMu AI Tunnel, by passing options directly in the trigger comment:
+#### Other things you can ask
  
 ```text
-# Validate against a specific URL
-@KaneAI Validate this PR --url <test_url>
+# Run only the tests that failed last time
+@kane-cli rerun the failed ones
  
-# Validate a locally or privately hosted app through TestMu AI Tunnel
-@KaneAI Validate this PR --tunnel my-tunnel-name
+# Find out why a test failed
+@kane-cli why did "<test name>" fail?
  
-# Combine both — run against a local URL exposed via a tunnel
-@KaneAI Validate this PR --url http://localhost:5173 --tunnel <your-tunnel-name>
+# List everything you can ask
+@kane-cli help
 ```
  
-Refer to the [GitHub App Integration guide](https://www.testmuai.com/support/docs/github-app-integration/) for the complete list of supported trigger options.
+Refer to the [GitHub App Integration guide](https://www.testmuai.com/support/docs/github-app-integration/) for the complete list of supported requests.
 
 
 
