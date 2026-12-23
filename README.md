@@ -72,7 +72,9 @@ Install dependencies:
 
 ```bash
 
-npm install
+cd frontend
+
+npm install --legacy-peer-deps
 
 ```
 
