@@ -1,4 +1,4 @@
-﻿# Test GitHub Pull Requests with Kane CLI on TestMu AI (Formerly LambdaTest)
+﻿# Try the TestMu AI Cloud GitHub App
 
 
 
@@ -12,65 +12,20 @@
 
 
 
-## Getting Started
+A demo booking app for trying the [TestMu AI Cloud GitHub App](https://github.com/apps/testmu-ai-cloud) on a pull request.
 
+## Quick Start
 
-
-[TestMu AI](https://www.testmuai.com/) (Formerly LambdaTest) is the world's first full-stack AI Agentic Quality Engineering platform that empowers teams to test intelligently, smarter, and ship faster. Built for scale, it offers a full-stack testing cloud with 10K+ real devices and 3,000+ browsers. With AI-native test management, MCP servers, and agent-based automation, TestMu AI supports Selenium, Appium, Playwright, and all major frameworks.
-
-
-
-With TestMu AI (Formerly LambdaTest), you can test GitHub pull requests by commenting `@kane-cli`. This sample is a demo booking app you can fork to try it.
-
-
-
-- [Sign up on TestMu AI](https://www.testmuai.com/register/) (Formerly LambdaTest).
-
-- Follow the [TestMu AI Cloud GitHub App guide](https://www.testmuai.com/support/docs/github-app-integration/) for the full setup walkthrough.
-
-
-
-### Prerequisites
-
-1. **Node.js** (v20.19 or higher) and **npm**.
-2. **Git** installed.
-3. A [TestMu AI account](https://www.testmuai.com/register/) with credits.
-4. GitHub Actions enabled on your fork.
-
-### Setup
-
-Fork the repository, then clone your fork and start the app:
-
-```bash
-git clone https://github.com/<your-username>/ai-native-quality-validation-sample
-cd ai-native-quality-validation-sample/frontend
-npm install --legacy-peer-deps
-VITE_MOCK_API=true npm run dev
-```
-
-Connect your fork to TestMu AI:
-
-1. Install the [TestMu AI Cloud GitHub App](https://github.com/apps/testmu-ai-cloud) on your fork, and follow the [setup guide](https://www.testmuai.com/support/docs/github-app-integration/) to link a Test Manager project to it.
-2. [Design tests](https://www.testmuai.com/support/docs/kane-cli-assurance-design/) for the app and commit them to `.testmuai/tests/`.
-3. On the Integrations page, click **Open setup PR** for your fork. The pull request adds the workflow and `.github/kane-cli.yml`. Before you merge it, check that the app settings match this sample:
-
-```yaml
-app:
-  start: cd frontend && npm install --legacy-peer-deps && VITE_MOCK_API=true npm run build && npm run preview -- --host 127.0.0.1 --port 3000
-  url: http://127.0.0.1:3000
-  timeout_seconds: 300
-```
-
-### Run tests
-
-1. Create a feature branch in your fork, make changes, and open a pull request targeting your fork's `main` branch.
-2. Comment on the pull request:
+1. **Fork** this repository.
+2. **Install** the [TestMu AI Cloud GitHub App](https://github.com/apps/testmu-ai-cloud) on your fork.
+3. **Set up** your fork with the [setup guide](https://www.testmuai.com/support/docs/github-app-integration/). Use these [app settings](./INSTALLATION.md#connect-your-fork).
+4. **Open a pull request** in your fork and comment:
 
 ```text
 @kane-cli does this break booking?
 ```
 
-Kane CLI builds the pull request's code, runs the tests the change affects, and posts the result on the pull request. You can then ask `@kane-cli rerun the failed ones`, or `@kane-cli help` to list everything you can ask.
+The result is posted on your pull request. Comment `@kane-cli help` to see what else you can ask.
 
 ## Contributions
 
